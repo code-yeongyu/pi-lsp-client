@@ -1,6 +1,7 @@
 import { resolve } from "node:path";
-import { StringEnum, Type } from "@earendil-works/pi-ai";
-import { defineTool } from "@earendil-works/pi-coding-agent";
+
+import type { ExtensionContext, ToolDefinition } from "@earendil-works/pi-coding-agent";
+import { Type } from "typebox";
 
 import { isDirectoryPath, withLspClient } from "../client-wrapper.js";
 import { DEFAULT_MAX_DIAGNOSTICS } from "../constants.js";
@@ -13,7 +14,8 @@ import { handleMissingDependencyError } from "../utils.js";
 const Params = Type.Object({
 	filePath: Type.String({ description: "File or directory path to check diagnostics for" }),
 	severity: Type.Optional(
-		StringEnum(["error", "warning", "information", "hint", "all"] as const, {
+		Type.Enum(["error", "warning", "information", "hint", "all"], {
+			type: "string",
 			description: "Filter by severity level",
 		}),
 	),
@@ -36,17 +38,18 @@ function asArray(result: { items?: Diagnostic[] } | Diagnostic[] | null | undefi
 	return result.items ?? [];
 }
 
-export const lsp_diagnostics = defineTool({
+// The post-edit hook also calls execute with a plain ExtensionContext.
+export const lsp_diagnostics = {
 	name: "lsp_diagnostics",
 	label: "LSP Diagnostics",
 	description:
 		"Get errors, warnings, and hints from the language server BEFORE running build. " +
 		"Works for both single files and directories - file extension is auto-detected for directories.",
 	parameters: Params,
-	async execute(_toolCallId, params, signal, _onUpdate, _ctx) {
+	async execute(_toolCallId, params, signal, _onUpdate, _ctx: ExtensionContext) {
 		try {
 			const absPath = resolve(params.filePath);
-			const severity = params.severity as SeverityFilter | undefined;
+			const severity = params.severity;
 
 			if (isDirectoryPath(absPath)) {
 				const extension = inferExtensionFromDirectory(absPath);
@@ -127,7 +130,7 @@ export const lsp_diagnostics = defineTool({
 			if (message) {
 				const details: LspDiagnosticsDetails = {
 					filePath: params.filePath,
-					severity: (params.severity as SeverityFilter | undefined) ?? "all",
+					severity: params.severity ?? "all",
 					mode: "file",
 					diagnostics: [],
 					totalDiagnostics: 0,
@@ -144,4 +147,4 @@ export const lsp_diagnostics = defineTool({
 			throw e;
 		}
 	},
-});
+} satisfies ToolDefinition<typeof Params, LspDiagnosticsDetails>;

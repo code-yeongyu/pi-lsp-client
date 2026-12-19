@@ -1,4 +1,4 @@
-import { Type } from "@earendil-works/pi-ai";
+import { Type } from "typebox";
 import { describe, expect, it } from "vitest";
 
 import { lsp_diagnostics } from "../src/lsp/tools/diagnostics.js";
@@ -25,6 +25,11 @@ describe("lsp_diagnostics tool definition", () => {
 		expect(parameters.required).toEqual(["filePath"]);
 		expect(parameters.properties).toHaveProperty("filePath");
 		expect(parameters.properties).toHaveProperty("severity");
+		expect(parameters.properties.severity).toEqual({
+			type: "string",
+			enum: ["error", "warning", "information", "hint", "all"],
+			description: "Filter by severity level",
+		});
 	});
 });
 
@@ -50,6 +55,11 @@ describe("lsp_symbols tool definition", () => {
 		expect(lsp_symbols.name).toBe("lsp_symbols");
 		expect(lsp_symbols.parameters.required).toContain("filePath");
 		expect(lsp_symbols.parameters.required).toContain("scope");
+		expect(lsp_symbols.parameters.properties.scope).toEqual({
+			type: "string",
+			enum: ["document", "workspace"],
+			description: "'document' for file symbols, 'workspace' for project-wide search",
+		});
 	});
 });
 

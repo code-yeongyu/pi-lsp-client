@@ -2,56 +2,61 @@
 	"name": "pi-lsp-client",
 	"version": "0.2.0",
 	"description": "Language Server Protocol integration for pi-mono coding-agent. Ports omo's LSP tool stack as a pi extension with shared server pool, refCount lifecycle, idle/init reaping, typed crash retry, and a /lsp inspector.",
-	"type": "module",
-	"license": "MIT",
+	"keywords": [
+		"code-intelligence",
+		"diagnostics",
+		"extension",
+		"language-server-protocol",
+		"lsp",
+		"pi",
+		"pi-coding-agent",
+		"pi-mono"
+	],
 	"homepage": "https://github.com/code-yeongyu/pi-lsp-client",
+	"license": "MIT",
 	"repository": {
 		"type": "git",
 		"url": "git+https://github.com/code-yeongyu/pi-lsp-client.git"
 	},
-	"keywords": [
-		"pi",
-		"pi-mono",
-		"pi-coding-agent",
-		"extension",
-		"lsp",
-		"language-server-protocol",
-		"diagnostics",
-		"code-intelligence"
+	"files": [
+		"src/**/*.ts",
+		"CHANGELOG.md",
+		"NOTICE"
 	],
-	"pi": {
-		"extensions": [
-			"./src/index.ts"
-		]
-	},
+	"type": "module",
 	"scripts": {
 		"test": "vitest --run",
 		"test:integration": "vitest --run test/integration",
 		"test:watch": "vitest",
-		"typecheck": "tsgo --noEmit",
-		"lint": "biome check .",
-		"lint:fix": "biome check --write .",
-		"check": "tsgo --noEmit && biome check ."
+		"typecheck": "tsc --noEmit",
+		"lint": "bun lint --no-script --type-aware --deny-warnings src test && bun fmt --no-script --check src test",
+		"lint:fix": "bun lint --no-script --type-aware --deny-warnings --fix src test && bun fmt --no-script src test",
+		"check": "tsc --noEmit && bun run lint && bun run test/lint-parity.ts"
+	},
+	"dependencies": {
+		"vscode-jsonrpc": "^10.0.2"
+	},
+	"devDependencies": {
+		"@earendil-works/pi-ai": "1.10.0",
+		"@earendil-works/pi-coding-agent": "1.10.0",
+		"@earendil-works/pi-tui": "1.10.0",
+		"@types/node": "26.6.12",
+		"typebox": "1.3.27",
+		"typescript": "7.1.2",
+		"vitest": "5.1.2"
 	},
 	"peerDependencies": {
 		"@earendil-works/pi-ai": "*",
 		"@earendil-works/pi-coding-agent": "*",
-		"@earendil-works/pi-tui": "*"
-	},
-	"dependencies": {
-		"vscode-jsonrpc": "^9.0.2"
-	},
-	"devDependencies": {
-		"@biomejs/biome": "2.5.14",
-		"@earendil-works/pi-ai": "0.87.1",
-		"@earendil-works/pi-coding-agent": "0.87.1",
-		"@earendil-works/pi-tui": "0.87.1",
-		"@types/node": "26.6.2",
-		"@typescript/native-preview": "7.0.0-dev.20260707.2",
-		"typescript": "7.0.2",
-		"vitest": "5.0.1"
+		"@earendil-works/pi-tui": "*",
+		"typebox": "*"
 	},
 	"engines": {
 		"node": ">=22.19.0"
+	},
+	"pi": {
+		"extensions": [
+			"./src/index.ts"
+		]
 	}
 }

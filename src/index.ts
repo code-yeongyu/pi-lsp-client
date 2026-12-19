@@ -1,4 +1,5 @@
 import { spawn } from "node:child_process";
+
 import type { ExtensionAPI, ExtensionContext, ToolResultEvent } from "@earendil-works/pi-coding-agent";
 
 import { getMergedServers } from "./lsp/config-loader.js";
@@ -25,16 +26,16 @@ import {
 } from "./lsp/renderers.js";
 import { AUTO_INSTALLABLE_SERVERS, BUILTIN_SERVERS, LSP_INSTALL_HINTS } from "./lsp/server-definitions.js";
 import { getAllServers } from "./lsp/server-resolution.js";
-import { type LspDiagnosticsDetails, lsp_diagnostics } from "./lsp/tools/diagnostics.js";
-import { type LspFindReferencesDetails, lsp_find_references } from "./lsp/tools/find-references.js";
-import { type LspGotoDefinitionDetails, lsp_goto_definition } from "./lsp/tools/goto-definition.js";
+import { lsp_diagnostics, type LspDiagnosticsDetails } from "./lsp/tools/diagnostics.js";
+import { lsp_find_references, type LspFindReferencesDetails } from "./lsp/tools/find-references.js";
+import { lsp_goto_definition, type LspGotoDefinitionDetails } from "./lsp/tools/goto-definition.js";
 import {
-	type LspPrepareRenameDetails,
-	type LspRenameDetails,
 	lsp_prepare_rename,
 	lsp_rename,
+	type LspPrepareRenameDetails,
+	type LspRenameDetails,
 } from "./lsp/tools/rename.js";
-import { type LspSymbolsDetails, lsp_symbols } from "./lsp/tools/symbols.js";
+import { lsp_symbols, type LspSymbolsDetails } from "./lsp/tools/symbols.js";
 
 const STATUS_KEY = "pi-lsp";
 

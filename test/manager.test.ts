@@ -3,7 +3,6 @@ import { describe, expect, it, vi } from "vitest";
 import type { LspClient } from "../src/lsp/client.js";
 import { LspManager } from "../src/lsp/manager.js";
 import type { ResolvedServer } from "../src/lsp/types.js";
-
 import { FakeLspClient, type FakeLspClientOptions, makeServer } from "./helpers/fake-lsp-client.js";
 
 interface FakeContext {
@@ -337,7 +336,7 @@ describe("LspManager", () => {
 		controller.abort();
 
 		// then
-		await expect(acquisition).rejects.toThrow();
+		await expect(acquisition).rejects.toThrow("Aborted");
 		await new Promise((r) => setTimeout(r, 20));
 		expect(manager.getSnapshot()).toEqual([]);
 		expect(firstClient(clients).stopCallCount).toBeGreaterThan(0);

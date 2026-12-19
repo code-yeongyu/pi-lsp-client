@@ -9,7 +9,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- CI and the development docs use Bun 1.4.4 (was 1.4.2).
+- Development and CI use Bun 1.5.0's built-in lint and formatter, and
+  TypeScript 7.1.2's `tsc` instead of the native preview.
+- Updated `vscode-jsonrpc` from `^9.0.2` to `^10.0.2`. Tool schemas now
+  use the host-provided `typebox` peer, tested with Pi 1.10.0. The
+  severity and scope parameters remain plain string enums.
+- The npm package includes the extension source, manifest, documentation
+  and license notices, excluding tests, lockfiles and development config.
 
 ## [0.2.0] - 2026-09-24
 
