@@ -223,7 +223,13 @@ pi -e ./src/index.ts   # smoke-test inside a real pi session
 
 Bun is the dev and CI toolchain; the extension runtime stays Node-only. `package-lock.json` is kept in sync so `npm ci && npm test` also works (CI runs it as an npm-consumer job). Requires Node >= 22.19.0.
 
+`bun run check` uses TypeScript 7.1.2 and Bun's built-in `lint` and `fmt` on `src` and `test`. The native correctness rules are supplemented in `.oxlintrc.json`; the preset names alone are not equivalent to Biome's recommended rules. `test/lint-parity.ts` checks the diagnostics by rule and source line, including type-only imports, `const`, explicit `any`, non-null assertions and promise handling. It also checks that bare Node imports, bracket access, control characters in regexes and empty interfaces remain allowed.
+
 The test suite uses vitest. Test descriptions follow `#given .. #when .. #then` style; bodies use plain `// given / // when / // then` comments. No `any`, no enums.
+
+### Packaging
+
+Before a release, inspect `npm pack --dry-run --ignore-scripts`. The package ships `src/**/*.ts` (entry point `src/index.ts`), the manifest, README, changelog, LICENSE and NOTICE. Pi supplies the `@earendil-works/pi-*` peers and `typebox`; keep them as `*` peers with exact dev versions, not bundled runtime dependencies. The tests use Pi 1.10.0 packages.
 
 ## License
 

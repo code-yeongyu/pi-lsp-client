@@ -336,7 +336,7 @@ describe("LspManager", () => {
 		controller.abort();
 
 		// then
-		await expect(acquisition).rejects.toThrow();
+		await expect(acquisition).rejects.toThrow("Aborted");
 		await new Promise((r) => setTimeout(r, 20));
 		expect(manager.getSnapshot()).toEqual([]);
 		expect(firstClient(clients).stopCallCount).toBeGreaterThan(0);

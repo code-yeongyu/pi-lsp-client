@@ -18,6 +18,11 @@
 		"type": "git",
 		"url": "git+https://github.com/code-yeongyu/pi-lsp-client.git"
 	},
+	"files": [
+		"src/**/*.ts",
+		"CHANGELOG.md",
+		"NOTICE"
+	],
 	"type": "module",
 	"scripts": {
 		"test": "vitest --run",

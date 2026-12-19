@@ -113,11 +113,11 @@ describe("LspClientTransport", () => {
 		try {
 			// when
 			const pending = harness.requestThatNeverResolves();
-			const assertion = expect(pending).rejects.toBeInstanceOf(LspRequestTimeoutError);
-			await vi.advanceTimersByTimeAsync(REQUEST_TIMEOUT_MS);
-
-			// then
-			await assertion;
+			// Attach the rejection handler before advancing the clock.
+			await Promise.all([
+				expect(pending).rejects.toBeInstanceOf(LspRequestTimeoutError),
+				vi.advanceTimersByTimeAsync(REQUEST_TIMEOUT_MS),
+			]);
 		} finally {
 			harness.disposeHarness();
 			vi.useRealTimers();
