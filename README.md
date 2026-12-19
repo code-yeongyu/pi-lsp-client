@@ -214,10 +214,10 @@ Add custom servers by creating either:
 ```bash
 git clone https://github.com/code-yeongyu/pi-lsp-client
 cd pi-lsp-client
-bun install            # install dev dependencies (Bun 1.4.4, bun.lock)
+bun install            # install dev dependencies (Bun 1.5.0, bun.lock)
 bun run test           # run vitest (tests execute on Node)
-bun run typecheck      # strict tsgo --noEmit
-bun run check          # tsgo + biome
+bun run typecheck      # strict tsc --noEmit
+bun run check          # tsc + type-aware Bun lint + Bun fmt + lint/format regression checks
 pi -e ./src/index.ts   # smoke-test inside a real pi session
 ```
 

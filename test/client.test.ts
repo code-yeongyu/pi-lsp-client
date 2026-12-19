@@ -7,7 +7,6 @@ import { describe, expect, it } from "vitest";
 
 import { LspClient } from "../src/lsp/client.js";
 import type { Diagnostic } from "../src/lsp/types.js";
-
 import { makeServer } from "./helpers/fake-lsp-client.js";
 
 const diagnostic: Diagnostic = {

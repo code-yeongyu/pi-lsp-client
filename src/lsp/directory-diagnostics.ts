@@ -1,5 +1,6 @@
 import { existsSync, lstatSync, readdirSync, type Stats } from "node:fs";
 import { extname, join, resolve } from "node:path";
+
 import { findWorkspaceRoot, formatServerLookupError } from "./client-wrapper.js";
 import { DEFAULT_MAX_DIAGNOSTICS, DEFAULT_MAX_DIRECTORY_FILES } from "./constants.js";
 import { LspInvalidPathError, LspServerLookupError } from "./errors.js";

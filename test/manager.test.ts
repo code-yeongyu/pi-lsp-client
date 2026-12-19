@@ -3,7 +3,6 @@ import { describe, expect, it, vi } from "vitest";
 import type { LspClient } from "../src/lsp/client.js";
 import { LspManager } from "../src/lsp/manager.js";
 import type { ResolvedServer } from "../src/lsp/types.js";
-
 import { FakeLspClient, type FakeLspClientOptions, makeServer } from "./helpers/fake-lsp-client.js";
 
 interface FakeContext {

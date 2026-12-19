@@ -21,6 +21,7 @@ function readFirstLine(stream: NodeJS.ReadableStream): Promise<string> {
 		const cleanup = () => {
 			stream.off("data", onData);
 			stream.off("error", onError);
+			stream.off("end", onEnd);
 		};
 
 		const onData = (chunk: Buffer | string) => {
@@ -36,8 +37,10 @@ function readFirstLine(stream: NodeJS.ReadableStream): Promise<string> {
 			reject(error);
 		};
 
+		const onEnd = () => onError(new Error("Wrapper exited before reporting its child PID"));
 		stream.on("data", onData);
 		stream.on("error", onError);
+		stream.on("end", onEnd);
 	});
 }
 
@@ -72,14 +75,19 @@ describe("spawnProcess", () => {
 			const script = [
 				"const { spawn } = require('node:child_process')",
 				"const child = spawn(process.execPath, ['-e', 'setInterval(() => {}, 1000)'], { stdio: 'ignore' })",
-				"console.error(String(child.pid))",
 				"process.on('SIGTERM', () => process.exit(0))",
+				"require('node:fs').writeSync(2, String(child.pid) + '\\n')",
 				"setInterval(() => {}, 1000)",
 			].join(";");
 			const proc = spawnProcess([process.execPath, "-e", script], { cwd: directory, env: process.env });
-			const childPid = Number(await readFirstLine(proc.stderr));
+			let childPid: number | undefined;
 
 			try {
+				const pid = Number(await readFirstLine(proc.stderr));
+				if (!Number.isSafeInteger(pid) || pid <= 1) throw new Error("Wrapper reported an invalid child PID");
+				childPid = pid;
+				expect(isPidAlive(childPid)).toBe(true);
+
 				// when
 				proc.kill("SIGTERM");
 				await Promise.race([proc.exited, sleep(2_000)]);
@@ -89,7 +97,7 @@ describe("spawnProcess", () => {
 				expect(Number.isInteger(childPid)).toBe(true);
 				expect(isPidAlive(childPid)).toBe(false);
 			} finally {
-				killPidBestEffort(childPid);
+				if (childPid !== undefined) killPidBestEffort(childPid);
 				proc.kill("SIGKILL");
 			}
 		},

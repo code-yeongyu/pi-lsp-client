@@ -1,4 +1,5 @@
 import { spawn } from "node:child_process";
+
 import type { ExtensionAPI, ExtensionContext, ToolResultEvent } from "@earendil-works/pi-coding-agent";
 
 import { getMergedServers } from "./lsp/config-loader.js";

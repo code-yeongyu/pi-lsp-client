@@ -1,0 +1,43 @@
+{
+	"plugins": ["typescript", "unicorn", "oxc"],
+	"categories": {
+		"correctness": "error"
+	},
+	"rules": {
+		"array-callback-return": "error",
+		"eqeqeq": ["error", "always", { "null": "ignore" }],
+		"no-case-declarations": "error",
+		"no-constructor-return": "error",
+		"no-control-regex": "off",
+		"no-duplicate-imports": "error",
+		"no-extend-native": "error",
+		"no-fallthrough": "error",
+		"no-inner-declarations": "error",
+		"no-labels": "error",
+		"no-lone-blocks": "error",
+		"no-multi-str": "error",
+		"no-new-wrappers": "error",
+		"no-octal-escape": "error",
+		"no-prototype-builtins": "error",
+		"no-regex-spaces": "error",
+		"no-self-compare": "error",
+		"no-sequences": "error",
+		"no-template-curly-in-string": "error",
+		"no-useless-computed-key": "error",
+		"no-useless-concat": "error",
+		"no-var": "error",
+		"prefer-const": "error",
+		"typescript/consistent-type-exports": "error",
+		"typescript/consistent-type-imports": "error",
+		"typescript/no-explicit-any": "error",
+		"typescript/no-extraneous-class": "error",
+		"typescript/no-import-type-side-effects": "error",
+		"typescript/no-misused-promises": "error",
+		"typescript/no-non-null-assertion": "error",
+		"typescript/no-redeclare": "error",
+		"typescript/no-unnecessary-type-constraint": "error",
+		"typescript/no-unsafe-function-type": "error",
+		"typescript/no-useless-constructor": "error",
+		"typescript/prefer-enum-initializers": "error"
+	}
+}

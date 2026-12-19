@@ -1,5 +1,5 @@
-import { StringEnum, Type } from "@earendil-works/pi-ai";
 import { defineTool } from "@earendil-works/pi-coding-agent";
+import { Type } from "typebox";
 
 import { withLspClient } from "../client-wrapper.js";
 import { DEFAULT_MAX_SYMBOLS } from "../constants.js";
@@ -9,7 +9,8 @@ import { handleMissingDependencyError } from "../utils.js";
 
 const Params = Type.Object({
 	filePath: Type.String({ description: "File path used as LSP context" }),
-	scope: StringEnum(["document", "workspace"] as const, {
+	scope: Type.Enum(["document", "workspace"], {
+		type: "string",
 		description: "'document' for file symbols, 'workspace' for project-wide search",
 	}),
 	query: Type.Optional(Type.String({ description: "Symbol name to search (required for workspace scope)" })),
@@ -39,7 +40,7 @@ export const lsp_symbols = defineTool({
 		"Use scope='document' for a file outline, scope='workspace' for project-wide symbol search.",
 	parameters: Params,
 	async execute(_toolCallId, params, signal, _onUpdate, _ctx) {
-		const scope = params.scope as "document" | "workspace";
+		const scope = params.scope;
 		try {
 			if (scope === "workspace") {
 				if (!params.query) {

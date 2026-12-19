@@ -1,4 +1,5 @@
 import { PassThrough } from "node:stream";
+
 import { describe, expect, it, vi } from "vitest";
 import {
 	createMessageConnection,
@@ -11,7 +12,6 @@ import { REQUEST_TIMEOUT_MS } from "../src/lsp/constants.js";
 import { LspConnectionClosedError, LspRequestTimeoutError } from "../src/lsp/errors.js";
 import { LspClientTransport } from "../src/lsp/transport.js";
 import type { ResolvedServer } from "../src/lsp/types.js";
-
 import { makeServer } from "./helpers/fake-lsp-client.js";
 
 class NotificationHarness extends LspClientTransport {
